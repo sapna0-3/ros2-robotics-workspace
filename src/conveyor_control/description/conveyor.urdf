@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<robot name="conveyor">
+  
+  <!-- the conveyor's main body -->
+  <link name="conveyor_base"/>
+
+
+  <!-- the rotating conveyor roller -->
+  <link name="conveyor_roller"/>
+
+  <!-- connect the roller to base -->
+  <joint name="conveyor_joint" type="continuous">
+
+    <parent link="conveyor_base"/>
+    <child link="conveyor_roller"/>
+    <axis xyz="0 1 0"/>
+    <limit effort ="10" velocity="5"/>
+  </joint>
+
+  <!-- ros2_control hardware configuration-->
+
+  <ros2_control name="ConveyorSystem" type="system">
+
+    <hardware>
+      <plugin>mock_components/GenericSystem</plugin>
+    </hardware>
+
+    <joint name="conveyor_joint">
+     
+       <!-- What we can command-->
+       <command_interface name="velocity"/>
+
+       <!-- What the harware reports -->
+       <state_interface name="position"/>
+       <state_interface name="velocity"/>
+
+    </joint>
+
+  </ros2_control>
+  
+</robot>

@@ -1,0 +1,4 @@
+bool request_status 
+---
+bool obstacle_detected
+float32 battery_level
