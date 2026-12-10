@@ -1,0 +1,42 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+ackermann_steering_controller:
+  ros__parameters:
+    type: ackermann_steering_controller/AckermannSteeringController
+
+    # vehicle geometry
+    wheelbase: 0.50
+    traction_track_width: 0.45
+    steering_track_width: 0.45
+
+    traction_weehls_radius: 0.10
+    steering_wheel_radius: 0.10
+
+    # ours robot's joint names
+    traction_joints_names:
+      - rear_right_wheel_joint
+      - rear_left_wheel_joint
+
+    steering_joints_names :
+      - front_right_steering_joint
+      - front_left_steering_joint
+
+    # Controller behavior
+    reference_timeout: 2.0 #If the controller stops receiving motion commands for the configured timeout, it stops the vehicle.
+    open_loop: false
+    velocity_rolling_window_size: 10
+
+    base_frame_id: base_link
+    odom_frame_id: odom
+    enable_odom_tf: true
+
+    position_feedback: false
+
+    twist_covariance_diagonal: [0.0, 7.0, 14.0, 21.0, 28.0, 35.0]
+    pose_covariance_diagonal: [0.0, 7.0, 14.0, 21.0, 28.0, 35.0]
+
