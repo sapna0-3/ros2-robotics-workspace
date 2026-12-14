@@ -14,8 +14,7 @@ ackermann_steering_controller:
     traction_track_width: 0.45
     steering_track_width: 0.45
 
-    traction_weehls_radius: 0.10
-    steering_wheel_radius: 0.10
+    traction_wheels_radius: 0.10
 
     # ours robot's joint names
     traction_joints_names:

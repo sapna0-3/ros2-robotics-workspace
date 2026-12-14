@@ -1,8 +1,9 @@
 import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import Image
-from cv_bridge import CvBridge
-import cv2
+from cv_bridge import CvBridge  #converts ROS images to OpenCV images
+import cv2 # OpenCV image processing
+from std_msgs.msg import Bool
 
 class CameraProcessor(Node):
     def __init__(self):
@@ -10,8 +11,10 @@ class CameraProcessor(Node):
 
         self.bridge=CvBridge()
         self.subscription=self.create_subscription(Image,'/camera/image',self.camera_callback,10)
-        self.get_logger().info('Camera processor started!!!')
-        self.frame_logged = False
+        self.get_logger.info('Camera processor started!!!')
+        self.frame_logged=False
+        self.publisher_=self.create_publisher(Bool,'/camera/obstacle_detected',10)
+        
 
     def camera_callback(self, msg):
          
@@ -50,14 +53,19 @@ class CameraProcessor(Node):
             cv2.putText(frame, "OBSTACLE DETECTED",(x, max(y - 10,20)), cv2.FONT_HERSHEY_SIMPLEX,0.6,(0, 0,255),2)
 
             obstacle_detected=True
+
+        msg_out=Bool()
+        msg_out.data=obstacle_detected
+
+        self.publisher_.publish(msg_out)
         
         # display deetection status
         if not obstacle_detected:
             cv2.putText(frame,"PATH CLEAR",(20, 40),cv2.FONT_HERSHEY_SIMPLEX,0.8,(0,255,0),2)
 
         # show processes camera image
-        cv2.imshow("ackermann object detection", frame)
-        cv2.waitKey(1)
+        cv2.imshow("ackermann object detection", frame) # displays processed frame
+        cv2.waitKey(1) # allows opencv to update the window
 
         #display image dimensions
         height, width, channels=frame.shape

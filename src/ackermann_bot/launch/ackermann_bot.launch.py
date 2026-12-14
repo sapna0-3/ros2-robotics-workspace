@@ -110,6 +110,46 @@ def generate_launch_description():
         ],
         output='screen'
     )
+    
+    # BRidge gazebo imu to ROS 2
+    imu_bridge = Node(
+        package='ros_gz_bridge',
+        executable='parameter_bridge',
+        arguments=[
+            '/imu/data@sensor_msgs/msg/Imu[gz.msgs.IMU'
+        ],
+        output='screen'
+    )
+
+    ekf_node = Node(
+        package='robot_localization',
+        executable='ekf_node',
+        name='ekf_filter_node',
+        output='screen',
+        parameters=[
+            PathJoinSubstitution([
+                FindPackageShare('ackermann_bot'),
+                'config',
+                'ekf.yaml'
+            ]),
+            {'use_sim_time': True}
+        ]
+    )
+
+    slam_node= Node(
+        package='slam_toolbox',
+        executable='async_slam_toolbox_node',
+        name='slam_toolbox',
+        output='screen',
+        parameters=[
+            PathJoinSubstitution([
+                FindPackageShare('ackermann_bot'),
+                'config',
+                'slam.yaml'
+            ]),
+            {'use_sim_time': True}
+        ]
+    )
 
     # Joint state broadcaster
     joint_state_broadcaster = Node(
@@ -153,7 +193,11 @@ def generate_launch_description():
         robot_state_publisher,
         clock_bridge,
         lidar_bridge,
+        imu_bridge,
+        camera_bridge,
         spawn_robot,
         start_joint_state_broadcaster,
-        start_ackermann_controller
+        start_ackermann_controller,
+        ekf_node,
+        slam_node
     ])

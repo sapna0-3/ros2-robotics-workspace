@@ -1,0 +1,17 @@
+digraph G {
+"odom" -> "base_link"[label=" Broadcaster: default_authority\nAverage rate: 130.313\nBuffer length: 2.141\nMost recent transform: 44.09\nOldest transform: 41.949\n"];
+"map" -> "odom"[label=" Broadcaster: default_authority\nAverage rate: 10.476\nBuffer length: 2.1\nMost recent transform: 44.2\nOldest transform: 42.1\n"];
+"base_link" -> "camera_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"base_link" -> "imu_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"base_link" -> "lidar_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"base_link" -> "front_left_steering"[label=" Broadcaster: default_authority\nAverage rate: 19.324\nBuffer length: 2.07\nMost recent transform: 44.04\nOldest transform: 41.97\n"];
+"front_left_steering" -> "front_left_wheel"[label=" Broadcaster: default_authority\nAverage rate: 19.324\nBuffer length: 2.07\nMost recent transform: 44.04\nOldest transform: 41.97\n"];
+"base_link" -> "front_right_steering"[label=" Broadcaster: default_authority\nAverage rate: 19.324\nBuffer length: 2.07\nMost recent transform: 44.04\nOldest transform: 41.97\n"];
+"front_right_steering" -> "front_right_wheel"[label=" Broadcaster: default_authority\nAverage rate: 19.324\nBuffer length: 2.07\nMost recent transform: 44.04\nOldest transform: 41.97\n"];
+"base_link" -> "rear_left_wheel"[label=" Broadcaster: default_authority\nAverage rate: 19.324\nBuffer length: 2.07\nMost recent transform: 44.04\nOldest transform: 41.97\n"];
+"base_link" -> "rear_right_wheel"[label=" Broadcaster: default_authority\nAverage rate: 19.324\nBuffer length: 2.07\nMost recent transform: 44.04\nOldest transform: 41.97\n"];
+edge [style=invis];
+ subgraph cluster_legend { style=bold; color=black; label ="view_frames Result";
+"Recorded at time: 1797183539.4856353"[ shape=plaintext ] ;
+}->"map";
+}
